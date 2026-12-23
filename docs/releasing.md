@@ -10,7 +10,7 @@ Update all before committing:
 | File | Field |
 |------|-------|
 | `pyproject.toml` | `version = "X.Y.Z"` |
-| `openwrt/Makefile` | `PKG_VERSION:=X.Y.Z` |
+| `openwrt/wifi-dethrash-collector/Makefile` | `PKG_VERSION:=X.Y.Z` |
 | `CHANGELOG.md` | `## X.Y.Z — YYYY-MM-DD` (replace `## Unreleased`) |
 
 ## Changelog Workflow
@@ -26,9 +26,9 @@ Follow [Keep a Changelog](https://keepachangelog.com/) with sections:
 
 ```bash
 # 1. Replace ## Unreleased with ## X.Y.Z — YYYY-MM-DD in CHANGELOG.md
-# 2. Bump version in pyproject.toml and openwrt/Makefile
+# 2. Bump version in pyproject.toml and openwrt/wifi-dethrash-collector/Makefile
 # 3. Commit and tag
-git add CHANGELOG.md pyproject.toml openwrt/Makefile
+git add CHANGELOG.md pyproject.toml openwrt/wifi-dethrash-collector/Makefile
 git commit -m "chore: bump version to X.Y.Z"
 git tag vX.Y.Z
 git push && git push --tags

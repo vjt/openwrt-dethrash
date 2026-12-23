@@ -1,8 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 — 2026-12-23
 
 ### Added
+- **`wifi_authorized` collector** — `wifi_station_authorized{ifname,mac} 1|0` for
+  every station hostapd knows, from `ubus call hostapd.<if> get_clients`.
+  iwinfo's assoclist also lists stations that only associated, which on a WPA
+  network takes any MAC and no credential: presence detection must not count
+  them. Works on 19.07 and 25.12.
 - **`/start`, `/close`, `/release` skills** — session management and release
   automation via Claude Code skills in `.claude/skills/`.
 - **Unreleased changelog workflow** — `/close` appends to `## Unreleased`,

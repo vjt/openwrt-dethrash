@@ -34,6 +34,7 @@ openwrt/
   Makefile             # OpenWrt SDK package Makefile
   files/usr/lib/lua/prometheus-collectors/
     wifi_dethrash.lua  # Prometheus collector deployed on OpenWrt APs (radio, UCI, usteer runtime)
+    wifi_authorized.lua  # Which stations finished authentication (openwrt-presence reads it)
 tests/
   conftest.py         # respx mock fixture
   test_*.py           # One test file per module (93 tests)

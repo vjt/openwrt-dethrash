@@ -14,7 +14,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=wifi-dethrash-collector
-PKG_VERSION:=0.4.0
+PKG_VERSION:=0.5.0
 PKG_RELEASE:=1
 
 include $(INCLUDE_DIR)/package.mk
@@ -30,7 +30,8 @@ endef
 define Package/wifi-dethrash-collector/description
   Custom prometheus-node-exporter-lua collector that exports WiFi radio
   txpower, channel, 802.11r/k/v config, usteer thresholds, and usteer
-  runtime data (hearing map, roam events, channel load).
+  runtime data (hearing map, roam events, channel load). A second
+  collector exports which stations hostapd has authorized.
 endef
 
 define Build/Compile
@@ -38,7 +39,7 @@ endef
 
 define Package/wifi-dethrash-collector/install
 	$(INSTALL_DIR) $(1)/usr/lib/lua/prometheus-collectors
-	$(INSTALL_DATA) ./files/usr/lib/lua/prometheus-collectors/wifi_dethrash.lua \
+	$(INSTALL_DATA) ./files/usr/lib/lua/prometheus-collectors/*.lua \
 		$(1)/usr/lib/lua/prometheus-collectors/
 endef
 
